@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html>
+<head><title>Book Dashboard</title></head>
+<body>
+    <h1>Book Dashboard</h1>
+    <p><strong>Total number of books:</strong> {{ total_books }}</p>
+    <a href="{% url 'add_book' %}">Add a New Book</a>
+
+    <h2>All Books</h2>
+    <ul>
+        {% for book in all_books %}
+            <li>{{ book.title }} by {{ book.author }} - ${{ book.price }}</li>
+        {% empty %}
+            <li>No books available.</li>
+        {% endfor %}
+    </ul>
+
+    <h2>Books over $100</h2>
+    <ul>
+        {% for book in expensive_books %}
+            <li>{{ book.title }} - ${{ book.price }}</li>
+        {% empty %}
+            <li>No expensive books found.</li>
+        {% endfor %}
+    </ul>
+</body>
+</html>
